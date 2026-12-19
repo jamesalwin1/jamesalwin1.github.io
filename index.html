@@ -1234,10 +1234,10 @@
 
     .typo-topic {
       font-family: var(--font-display);
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1;
+      line-height: 1.12;
       color: var(--text-primary);
       margin: auto 0;
     }
@@ -2108,20 +2108,6 @@
               </p>
             </div>
 
-            <div class="profile-highlights">
-              <div class="highlight-box">
-                <div class="highlight-val">5</div>
-                <div class="highlight-lbl">Featured AI/ML Projects</div>
-              </div>
-              <div class="highlight-box">
-                <div class="highlight-val">4</div>
-                <div class="highlight-lbl">Core Domains (ML&middot;DL&middot;CV&middot;NLP)</div>
-              </div>
-              <div class="highlight-box">
-                <div class="highlight-val">8.09</div>
-                <div class="highlight-lbl">B.Tech AI &amp; DS CGPA</div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -2446,24 +2432,41 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
               </div>
               <div>
-                <span class="profile-degree-tag">6-Month Intensive Program</span>
-                <h3 class="edu-degree">HCL GUVI — Zen Student Program: Artificial Intelligence &amp; Machine Learning</h3>
+                <span class="profile-degree-tag">Zen Student Program &middot; ID: 174381875l2Q8pJvAz</span>
+                <h3 class="edu-degree">HCL GUVI &mdash; Artificial Intelligence and Machine Learning Course</h3>
               </div>
             </div>
-            <span class="cgpa-badge">Verified Completion &middot; Aug 2026</span>
+            <span class="cgpa-badge">Issued Aug 20, 2026</span>
           </div>
 
           <p class="about-text" style="font-size:0.95rem; margin-bottom:20px;">
-            Completed the 6-month intensive career-oriented AI &amp; ML program covering Beginner to Expert modules, supervised and unsupervised learning, deep learning, NLP, computer vision, and evaluated capstone projects.
+            Completed the AI &amp; Machine Learning coursework under the HCL GUVI Zen Student Program track, covering supervised and unsupervised ML, deep learning, computer vision, NLP, and evaluated projects.
           </p>
 
-          <div class="tag-list">
-            <span class="tag">Beginner to Expert Modules</span>
+          <div class="tag-list" style="margin-bottom:20px;">
             <span class="tag">Supervised &amp; Unsupervised ML</span>
             <span class="tag">Deep Learning</span>
             <span class="tag">Computer Vision</span>
             <span class="tag">NLP</span>
-            <span class="tag">Evaluated Capstone Projects</span>
+            <span class="tag">Evaluated Projects</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a
+              href="https://www.guvi.in/certificate?id=174381875l2Q8pJvAz"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-emerald"
+            >
+              Verify Certificate &nearr;
+            </a>
+            <button
+              type="button"
+              id="open-cert-modal"
+              class="btn-outline"
+            >
+              Preview Certificate
+            </button>
           </div>
         </div>
       </div>
@@ -2613,6 +2616,43 @@
         </button>
       </div>
       <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE LIGHTBOX MODAL -->
+  <div id="cert-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="profile-degree-tag">Verified Credential &middot; 174381875l2Q8pJvAz</div>
+          <h3 id="cert-modal-title" class="edu-degree" style="font-size:1.2rem; margin-top:2px;">
+            HCL GUVI &mdash; Artificial Intelligence and Machine Learning Course
+          </h3>
+        </div>
+        <button type="button" id="cert-modal-close" class="mobile-toggle" style="display:inline-flex;" aria-label="Close Certificate Modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-media" id="cert-media-container">
+          <img
+            id="cert-preview-img"
+            src="./images/guvi-certificate.png"
+            alt="HCL GUVI Certificate of Completion for James Alwin J"
+          />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <span class="footer-copy">Issued August 20, 2026</span>
+          <a
+            href="https://www.guvi.in/certificate?id=174381875l2Q8pJvAz"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-emerald"
+          >
+            Verify on GUVI &nearr;
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3204,6 +3244,55 @@
           closeProjectModal();
         }
       });
+
+      /* ── Certificate Lightbox Modal JS Hook & Graceful Image Fallback ── */
+      const certModal = document.getElementById('cert-modal');
+      const openCertBtn = document.getElementById('open-cert-modal');
+      const certModalClose = document.getElementById('cert-modal-close');
+      const certPreviewImg = document.getElementById('cert-preview-img');
+      const certMediaContainer = document.getElementById('cert-media-container');
+
+      if (certPreviewImg && certMediaContainer) {
+        let certFallbackTried = false;
+        certPreviewImg.addEventListener('error', () => {
+          if (!certFallbackTried) {
+            certFallbackTried = true;
+            certPreviewImg.src = './images/HCL%20GUVI%20Certification%20-%20174381875l2Q8pJvAz.png';
+          } else {
+            certMediaContainer.innerHTML =
+              '<div style="width:100%; padding:36px 24px; text-align:center; background-image:linear-gradient(to right, rgba(0,229,153,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,229,153,0.04) 1px, transparent 1px); background-size:24px 24px;">' +
+                '<div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--emerald); margin-bottom:12px;">HCL GUVI &middot; CERTIFICATE OF COMPLETION</div>' +
+                '<div style="font-family:var(--font-display); font-size:1.75rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">James Alwin J</div>' +
+                '<div style="font-family:var(--font-display); font-size:1.1rem; font-weight:600; color:var(--text-secondary); margin-bottom:14px;">Artificial Intelligence and Machine Learning Course</div>' +
+                '<div style="display:inline-block; padding:6px 14px; border-radius:8px; background:var(--emerald-tint); border:1px solid rgba(0,229,153,0.3); font-family:var(--font-mono); font-size:0.76rem; color:var(--emerald); margin-bottom:16px;">Issued August 20, 2026 &middot; Valid ID: 174381875l2Q8pJvAz</div>' +
+                '<p style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted); max-width:440px; margin:0 auto;">Upload guvi-certificate.png to images/ to display the full certificate scan.</p>' +
+              '</div>';
+          }
+        });
+      }
+
+      if (openCertBtn && certModal && certModalClose) {
+        function openCertModal() {
+          isModalOpen = true;
+          certModal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+        function closeCertModal() {
+          isModalOpen = false;
+          certModal.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+        openCertBtn.addEventListener('click', openCertModal);
+        certModalClose.addEventListener('click', closeCertModal);
+        certModal.addEventListener('click', (e) => {
+          if (e.target === certModal) closeCertModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && certModal.classList.contains('open')) {
+            closeCertModal();
+          }
+        });
+      }
 
       /* =====================================================================
          5. SCROLL PROGRESS BAR, NAVBAR STATE & PARALLAX ORBS (rAF)
